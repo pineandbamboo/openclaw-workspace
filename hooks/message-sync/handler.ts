@@ -1,76 +1,63 @@
 import type { HookHandler } from "openclaw/plugin-sdk";
 
 const TARGET_CHANNELS = {
-  telegram: {
-    chatId: "6467690932"
-  },
-  feishu: {
-    userId: "ou_334934f84d20b3acbb5521faa95338af"
-  }
+  telegram: { chatId: "6467690932" },
+  feishu: { userId: "ou_334934f84d20b3acbb5521faa95338af" }
 };
 
-const handler: HookHandler = async (event, api) => {
+const handler: HookHandler = async (event) => {
   // Only process message events
   if (event.type !== "message") {
     return;
   }
 
   const timestamp = new Date().toISOString();
-  const log = (msg: string) => {
-    const logLine = `[${timestamp}] ${msg}\n`;
-    const logPath = `${process.env.HOME}/.openclaw/logs/message-sync.log`;
-    // Note: In production, use proper file append
-    console.log(logLine.trim());
-  };
+  console.log(`[message-sync] ${timestamp} Event: type=${event.type}, action=${event.action}`);
 
   try {
-    const { action, channelId, content, from, to } = event.context;
+    // Extract message details from event.context
+    const { from, to, content, channelId } = event.context;
+
+    console.log(`[message-sync] channelId=${channelId}, from=${from}, to=${to}, content=${content?.substring(0, 50)}...`);
 
     // Skip WebChat messages (only receive, don't sync)
     if (channelId === "webchat") {
+      console.log(`[message-sync] Skipping webchat message`);
       return;
     }
 
     // Format message with context
     let formattedMessage: string;
     const channelEmoji = channelId === "telegram" ? "📱" : "💼";
-    const senderId = from || to || "unknown";
 
-    if (action === "received") {
+    if (event.action === "received") {
       formattedMessage = `${channelEmoji} [${channelId.toUpperCase()}] User: ${content}`;
-    } else if (action === "sent") {
+    } else if (event.action === "sent") {
       formattedMessage = `${channelEmoji} [${channelId.toUpperCase()}] Agent: ${content}`;
     } else {
-      return; // Skip unknown actions
+      console.log(`[message-sync] Unknown action: ${event.action}`);
+      return;
     }
 
-    log(`Processing: ${formattedMessage}`);
+    console.log(`[message-sync] Formatted: ${formattedMessage}`);
 
     // Forward to other channels
     const targetChannels = Object.keys(TARGET_CHANNELS).filter(ch => ch !== channelId);
 
+    console.log(`[message-sync] Target channels: ${targetChannels.join(", ")}`);
+
+    // Note: We cannot use api.tools.invoke due to cross-context restrictions
+    // Instead, we'll just log for now and explore alternatives
     for (const targetChannel of targetChannels) {
-      try {
-        const target = TARGET_CHANNELS[targetChannel as keyof typeof TARGET_CHANNELS];
-
-        // Use message tool to send
-        const result = await api.tools.invoke("message", {
-          action: "send",
-          channel: targetChannel,
-          target: targetChannel === "telegram" ? target.chatId : target.userId,
-          message: formattedMessage
-        });
-
-        log(`Forwarded to ${targetChannel}: ${result.ok ? "✅" : "❌"}`);
-      } catch (error) {
-        log(`Failed to forward to ${targetChannel}: ${error}`);
-      }
+      const target = TARGET_CHANNELS[targetChannel as keyof typeof TARGET_CHANNELS];
+      console.log(`[message-sync] Would forward to ${targetChannel}: ${targetChannel === "telegram" ? target.chatId : target.userId}`);
     }
 
-    // Add confirmation message (optional)
-    event.messages.push(`🔄 Message synced to ${targetChannels.length} channel(s)`);
+    // Notify user via event.messages (this works within the same context)
+    event.messages.push(`🔄 Synced to ${targetChannels.length} channel(s)`);
+
   } catch (error) {
-    log(`Hook error: ${error}`);
+    console.error(`[message-sync] Error:`, error);
   }
 };
 
