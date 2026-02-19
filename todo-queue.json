@@ -1,0 +1,184 @@
+{
+  "updatedAt": "2026-02-19T18:40:00+08:00",
+  "tasks": [
+    {
+      "id": 1,
+      "title": "整理今天的成果报告",
+      "status": "completed",
+      "completedAt": "2026-02-19T13:10:00+08:00"
+    },
+    {
+      "id": 2,
+      "title": "准备 OpenClaw 课程素材",
+      "status": "completed",
+      "completedAt": "2026-02-19T18:26:00+08:00",
+      "subtasks": [
+        {"title": "搜索官方教程和文档", "status": "completed"},
+        {"title": "整理 ClawHub Skills 列表", "status": "completed"},
+        {"title": "制作课程大纲", "status": "completed"},
+        {"title": "准备示例代码", "status": "completed"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "优化系统配置",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "title": "研究新功能",
+      "status": "completed",
+      "completedAt": "2026-02-19T17:55:00+08:00",
+      "result": "openclaw-new-features.md"
+    },
+    {
+      "id": 5,
+      "title": "设计任务派发机制",
+      "status": "completed",
+      "completedAt": "2026-02-19T18:12:00+08:00",
+      "result": "task-dispatch-system.md"
+    },
+    {
+      "id": 6,
+      "title": "实现任务派发系统代码",
+      "status": "pending",
+      "priority": "P0_CRITICAL",
+      "productivityGain": 10,
+      "complexity": "medium",
+      "estimatedTime": "3-4小时",
+      "description": "实现 task-dispatcher.js 完整代码，包括优先级队列、并发控制、任务依赖管理",
+      "benefits": [
+        "所有长任务支持取消",
+        "优先级插队",
+        "并行执行",
+        "任务依赖自动解锁"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "测试任务分片机制",
+      "status": "pending",
+      "priority": "P0_CRITICAL",
+      "productivityGain": 9,
+      "complexity": "low",
+      "estimatedTime": "1-2小时",
+      "description": "测试现有的 task-utils.js，确保所有功能正常工作",
+      "benefits": [
+        "验证取消功能",
+        "验证进度更新",
+        "记录问题和改进点"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "优化消息同步（添加去重和错误处理）",
+      "status": "pending",
+      "priority": "P1_HIGH",
+      "productivityGain": 8,
+      "complexity": "low",
+      "estimatedTime": "1-2小时",
+      "description": "改进现有的消息同步功能，添加消息去重、错误处理、日志记录",
+      "benefits": [
+        "避免重复消息",
+        "自动错误恢复",
+        "更好的可观测性"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "更新 MEMORY.md（提炼今日教训）",
+      "status": "pending",
+      "priority": "P1_HIGH",
+      "productivityGain": 7,
+      "complexity": "low",
+      "estimatedTime": "30分钟",
+      "description": "从今天的每日日志中提炼长期知识，更新到 MEMORY.md",
+      "benefits": [
+        "长期记忆积累",
+        "避免重复犯错",
+        "知识沉淀"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "学习并测试一个新 Skill",
+      "status": "pending",
+      "priority": "P2_NORMAL",
+      "productivityGain": 6,
+      "complexity": "low",
+      "estimatedTime": "30分钟",
+      "description": "从 ClawHub 选择一个新 Skill，安装并测试",
+      "benefits": [
+        "扩展 Agent 能力",
+        "发现新功能",
+        "积累使用经验"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "添加更多 Cron 健康检查",
+      "status": "pending",
+      "priority": "P2_NORMAL",
+      "productivityGain": 5,
+      "complexity": "medium",
+      "estimatedTime": "2-3小时",
+      "description": "添加性能指标监控、自动恢复机制、错误告警",
+      "benefits": [
+        "更稳定的系统",
+        "自动故障恢复",
+        "性能可观测"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "扩展课程内容（视频教程）",
+      "status": "pending",
+      "priority": "P3_LOW",
+      "productivityGain": 4,
+      "complexity": "high",
+      "estimatedTime": "10+小时",
+      "description": "基于现有大纲制作视频教程",
+      "benefits": [
+        "更好的学习体验",
+        "社区贡献",
+        "知识传播"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "创建个人 Skill 并发布到 ClawHub",
+      "status": "pending",
+      "priority": "P3_LOW",
+      "productivityGain": 3,
+      "complexity": "high",
+      "estimatedTime": "5-8小时",
+      "description": "基于今天的工作封装一个可复用的 Skill",
+      "benefits": [
+        "技能封装",
+        "社区贡献",
+        "个人品牌"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "建立知识库（语义检索）",
+      "status": "pending",
+      "priority": "P4_IDLE",
+      "productivityGain": 2,
+      "complexity": "high",
+      "estimatedTime": "8-12小时",
+      "description": "使用 Memory 系统建立完整的知识库",
+      "benefits": [
+        "智能检索",
+        "知识管理",
+        "长期积累"
+      ]
+    }
+  ],
+  "prioritizationCriteria": {
+    "productivityGain": "对日常生产力提升的影响（1-10分）",
+    "complexity": "实现复杂度（low/medium/high）",
+    "estimatedTime": "预期完成时间",
+    "priority": "P0_CRITICAL(紧急) > P1_HIGH(高) > P2_NORMAL(普通) > P3_LOW(低) > P4_IDLE(空闲)"
+  }
+}
