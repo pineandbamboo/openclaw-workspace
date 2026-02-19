@@ -1,0 +1,17 @@
+{
+  "name": "auto-git-commit",
+  "version": "1.0.0",
+  "description": "自动监控文件变化并提交到 Git 的 Hook。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/lodash": "^4.17.23",
+    "lodash": "^4.17.23"
+  }
+}
